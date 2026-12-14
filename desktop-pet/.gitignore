@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.smoke/
+*.log
+*.credentials.json
+.native-secrets*
+native/*.local.json
+.test-output/
+native-session.enc
+native-session.disabled
+.native-session-*.tmp
+AccountLogin-*/
+ChromeLogin/

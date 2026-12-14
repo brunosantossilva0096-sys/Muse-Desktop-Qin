@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: https://muse.ai; media-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'; worker-src 'self'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Muse Desktop</title>
+  <link rel="stylesheet" href="composer.css">
+  <link rel="stylesheet" href="workspace.css">
+</head>
+<body data-view="chat">
+  <main>
+    <header>
+      <img src="assets/qin/still.png" alt="" width="36" height="36">
+      <div class="identity"><strong>Qin</strong><small><span id="connection-dot"></span><span id="connection">Conectando</span></small></div>
+      <button id="account" class="icon-button" title="Conta" aria-label="Conta"><i data-lucide="user-round"></i></button>
+      <button id="close" class="icon-button" aria-label="Recolher janela" title="Recolher janela"><i data-lucide="x"></i></button>
+    </header>
+    <nav class="view-tabs" role="tablist" aria-label="Área de trabalho">
+      <button id="tab-chat" role="tab" aria-selected="true" aria-controls="panel-chat" data-view="chat"><i data-lucide="message-circle"></i>Chat</button>
+      <button id="tab-tasks" role="tab" aria-selected="false" aria-controls="panel-tasks" data-view="tasks" tabindex="-1"><i data-lucide="list-checks"></i>Tarefas<span id="task-count" class="count-badge" hidden></span></button>
+      <button id="tab-spaces" role="tab" aria-selected="false" aria-controls="panel-spaces" data-view="spaces" tabindex="-1"><i data-lucide="target"></i>Metas</button>
+      <button id="tab-library" role="tab" aria-selected="false" aria-controls="panel-library" data-view="library" tabindex="-1"><i data-lucide="folder-open"></i>Resultados</button>
+      <button id="tab-settings" class="settings-tab" role="tab" aria-selected="false" aria-controls="panel-settings" aria-label="Configurações" title="Configurações" data-view="settings" tabindex="-1"><i data-lucide="settings-2"></i></button>
+    </nav>
+    <section id="panel-chat" class="view-panel chat-panel" role="tabpanel" aria-labelledby="tab-chat">
+    <div class="conversation-actions"><button id="main-conversation" type="button">Conversa principal</button><button id="parallel-conversation" type="button">Conversas paralelas</button><button id="new-parallel" type="button">+ Nova conversa paralela</button></div><div class="feed-toolbar"><select id="session-select" aria-label="Conversa atual"><option value="">Conversa principal</option></select><button id="refresh-sessions" class="icon-button" title="Atualizar conversas" aria-label="Atualizar conversas"><i data-lucide="list-restart"></i></button><button id="refresh-replies" class="icon-button" title="Sincronizar respostas recentes" aria-label="Sincronizar respostas recentes"><i data-lucide="refresh-cw"></i></button></div>
+    <div id="session-status" class="session-status" role="status" hidden></div>
+    <section id="replies" class="replies" aria-label="Muse Respostas" aria-live="polite"><p class="empty">Sem respostas recentes</p></section>
+    <button id="new-replies" class="new-replies" hidden>Ver novas respostas</button>
+    <div id="input-strip" class="input-strip" hidden><span id="input-summary"></span><div id="input-files"></div></div>
+    <label class="sr-only" for="draft">Mensagem</label>
+    <textarea id="draft" maxlength="8000" placeholder="Para Muse Enviar tarefa，ou continuar conversando…" spellcheck="false"></textarea>
+    <div class="recording" id="recording" hidden><span class="pulse"></span><span id="recording-label">Gravando</span><button id="cancel-recording">Cancelar</button></div>
+    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+    <footer>
+      <button id="attach" class="icon-button" title="Adicionar anexo" aria-label="Adicionar anexo"><i data-lucide="paperclip"></i></button>
+      <button id="capture" class="icon-button" title="Capturar tela atual" aria-label="Capturar tela atual"><i data-lucide="scan"></i></button>
+      <button class="voice icon-button" id="voice" title="Gravar e transcrever" aria-label="Iniciar entrada de voz"><i data-lucide="mic"></i></button>
+      <span id="count">0 / 8000</span>
+      <button class="send" id="send" disabled><i data-lucide="arrow-up"></i><span>Enviar</span></button>
+    </footer>
+    <span id="shortcut" class="sr-only"></span>
+    </section>
+    <section id="panel-tasks" class="view-panel" role="tabpanel" aria-labelledby="tab-tasks" hidden>
+      <div class="panel-heading"><div><h1>Central de tarefas</h1><p id="workspace-updated">Aguardando sincronização</p></div><button id="refresh-workspace" class="icon-button" title="Atualizar tarefas" aria-label="Atualizar tarefas"><i data-lucide="refresh-cw"></i></button></div>
+      <div id="workspace-warning" class="status-banner" role="status" hidden></div>
+      <div id="attention" class="attention-banner" hidden><i data-lucide="circle-alert"></i><span id="attention-text"></span><button data-official="chat">Resolver<i data-lucide="external-link"></i></button></div>
+      <div class="task-metrics"><div><strong id="metric-running">—</strong><span>Execução agendada</span></div><div><strong id="metric-schedules">—</strong><span>Agendamentos ativos</span></div><div><strong id="metric-next">—</strong><span>Próxima execução</span></div></div>
+      <label class="search-field"><i data-lucide="search"></i><input id="task-search" type="search" placeholder="Buscar tarefas" aria-label="Buscar tarefas" maxlength="200"></label>
+      <div class="segment-control" role="group" aria-label="Categoria de tarefas"><button data-task-filter="running" aria-pressed="false">Em andamento</button><button data-task-filter="schedules" aria-pressed="true">Agendamentos</button><button data-task-filter="runs" aria-pressed="false">Histórico de execução</button><button data-task-filter="activities" aria-pressed="false">Atividades</button></div>
+      <div id="task-list" class="panel-scroll" aria-label="Lista de tarefas"><p class="empty">Aguardando sincronização</p></div>
+      <div class="panel-bottom"><span id="task-scope">Registros recentes disponíveis</span><button data-official="chat" title="Abrir Muse site oficial"><i data-lucide="external-link"></i>Muse</button></div>
+    </section>
+    <section id="panel-spaces" class="view-panel" role="tabpanel" aria-labelledby="tab-spaces" hidden>
+      <div class="panel-heading"><div><h1 id="spaces-title">Metas</h1><p id="spaces-updated">Aguardando sincronização</p></div><button id="refresh-spaces" class="icon-button" title="Atualizar metas e ideias" aria-label="Atualizar metas e ideias"><i data-lucide="refresh-cw"></i></button></div>
+      <div id="spaces-warning" class="status-banner" role="status" hidden></div>
+      <div class="segment-control" role="group" aria-label="Espaço na nuvem"><button data-space-kind="goals" aria-pressed="true">Metas</button><button data-space-kind="ideas" aria-pressed="false">Ideias</button></div>
+      <label class="search-field"><i data-lucide="search"></i><input id="spaces-search" type="search" placeholder="Buscar metas e ideias" aria-label="Buscar metas e ideias" maxlength="200"></label>
+      <label class="spaces-filter" for="spaces-status"><span>Categoria de metas</span><select id="spaces-status"><option value="all">Todas as metas disponíveis</option><option value="user_goal">Minhas metas</option><option value="assistant_tracking">Muse Acompanhamento</option><option value="completed">Concluído</option></select></label>
+      <div id="spaces-list" class="panel-scroll" aria-label="Lista de metas e ideias"><p class="empty">Aguardando sincronização</p></div>
+      <div class="panel-bottom"><span id="spaces-scope">Lista da nuvem · Histórico parcial</span><button id="spaces-official">Ver no Muse<i data-lucide="external-link"></i></button></div>
+    </section>
+    <section id="panel-library" class="view-panel" role="tabpanel" aria-labelledby="tab-library" hidden>
+      <div class="panel-heading"><div><h1>Resultados recentes</h1><p id="library-count">Conversa atual · 0 anexos</p></div><button data-official="library" class="icon-button" title="Abrir biblioteca na nuvem" aria-label="Abrir biblioteca na nuvem"><i data-lucide="external-link"></i></button></div>
+      <label class="search-field"><i data-lucide="search"></i><input id="library-search" type="search" placeholder="Buscar nome de arquivo" aria-label="Buscar nome de arquivo" maxlength="200"></label>
+      <div class="segment-control" role="group" aria-label="Tipo de resultado"><button data-library-filter="all" aria-pressed="true">Todos</button><button data-library-filter="image" aria-pressed="false">Imagem</button><button data-library-filter="audio" aria-pressed="false">Áudio</button><button data-library-filter="code" aria-pressed="false">Código</button><button data-library-filter="file" aria-pressed="false">Arquivo</button></div>
+      <div id="library-list" class="panel-scroll" aria-label="Lista de resultados"><p class="empty">Nenhum anexo recebido</p></div>
+      <div class="panel-bottom"><span id="library-scope">Anexos recentes da conversa principal</span><button data-official="library">Biblioteca completa<i data-lucide="external-link"></i></button></div>
+    </section>
+    <section id="panel-settings" class="view-panel" role="tabpanel" aria-labelledby="tab-settings" hidden>
+      <div class="panel-heading"><div><h1>Configurações</h1><p>Muse</p></div></div>
+      <div class="panel-scroll">
+        <h2>Perfil do mascote</h2><div class="qin-profile"><img src="assets/qin/still.png" alt="Avatar Qin"><strong>Qin</strong></div><h2>Notificações</h2>
+        <label class="setting-row"><span>Tarefas concluídas, com falha ou pendentes</span><input id="notifications-enabled" type="checkbox" role="switch"></label>
+        <label class="setting-row"><span>Não perturbe</span><select id="quiet-duration" aria-label="Duração do modo silencioso"><option value="0">Fechar</option><option value="3600000">1 horas</option><option value="28800000">8 horas</option></select></label>
+        <p id="quiet-status" class="muted"></p>
+        <p class="muted">As notificações não incluem conteúdo de tarefas nem nomes de anexos。</p>
+        <h2>Espaço na nuvem</h2>
+        <button class="destination-row" data-official="goals"><i data-lucide="target"></i><span>Metas</span><i data-lucide="external-link"></i></button>
+        <button class="destination-row" data-official="ideas"><i data-lucide="lightbulb"></i><span>Ideias</span><i data-lucide="external-link"></i></button>
+        <button class="destination-row" data-official="library"><i data-lucide="library"></i><span>Biblioteca completa</span><i data-lucide="external-link"></i></button>
+        <button class="destination-row" data-official="chat"><i data-lucide="shield-check"></i><span>Aprovações e conectores</span><i data-lucide="external-link"></i></button>
+      </div>
+    </section>
+    <div id="workspace-feedback" role="status" aria-live="polite" hidden></div>
+    <div class="file-drop-overlay" aria-hidden="true"><i data-lucide="paperclip"></i><span>Adicionar à mensagem</span></div>
+  </main>
+  <dialog id="new-parallel-dialog" class="local-preview"><form method="dialog"><p>Nova conversa paralela (experimental)</p><label>Primeira mensagem<textarea id="new-parallel-text" maxlength="8000" required rows="4"></textarea></label><p>Envia uma mensagem ao Muse. Pode consumir sua cota.</p><button value="cancel" formnovalidate>Cancelar</button><button value="send">Criar e enviar</button></form></dialog>
+  <dialog id="input-preview-dialog" class="local-preview"><div class="preview-heading"><strong id="input-preview-title">Imagem local</strong><button id="input-preview-close" class="icon-button" aria-label="Fechar prévia" title="Fechar prévia"><i data-lucide="x"></i></button></div><img id="input-preview-image" alt="Prévia da imagem a enviar"></dialog>
+  <dialog id="capture-dialog" class="local-preview">
+    <div class="preview-heading"><strong>Captura de tela · Prévia local</strong><span id="capture-size"></span><button id="capture-reset" class="icon-button" title="Restaurar captura completa" aria-label="Restaurar captura completa"><i data-lucide="rotate-ccw"></i></button></div>
+    <div class="capture-stage"><canvas id="capture-canvas" aria-label="Área de recorte"></canvas></div>
+    <div class="crop-fields"><label>X<input id="crop-x" type="number" min="0" step="1"></label><label>Y<input id="crop-y" type="number" min="0" step="1"></label><label>Largura<input id="crop-width" type="number" min="1" step="1"></label><label>Altura<input id="crop-height" type="number" min="1" step="1"></label></div>
+    <div class="preview-actions"><button id="capture-cancel">Cancelar</button><button id="capture-add" class="primary-button">Adicionar à mensagem</button></div>
+  </dialog>
+  <script src="node_modules/lucide/dist/umd/lucide.min.js"></script>
+  <script src="composer-motion.js"></script>
+  <script src="audio-player.js"></script>
+  <script src="replies-ui.js"></script>
+  <script src="input-ui.js"></script>
+  <script src="crop-geometry.js"></script>
+  <script src="capture-ui.js"></script>
+  <script src="composer.js"></script>
+  <script src="sessions-ui.js"></script>
+  <script src="workspace-ui.js"></script>
+</body>
+</html>

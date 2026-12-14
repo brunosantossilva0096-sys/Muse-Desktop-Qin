@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://muse.ai; media-src 'self' https://muse.ai; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Muse</title>
+  <link rel="stylesheet" href="pet.css">
+</head>
+<body data-kind="login">
+  <main class="pet">
+    <div class="handle" title="Arraste aqui para mover o mascote"><span></span></div>
+    <button class="hide" id="hide" aria-label="Ocultar mascote">×</button>
+    <button class="portrait" id="portrait" aria-label="Expandir ou recolher o chat Muse" title="Clique para expandir ou recolher o chat · ⌘⇧M">
+      <span class="portrait-media">
+        <span class="fallback" aria-hidden="true"><span class="face"><i></i><b>⌣</b><i></i></span></span>
+        <img id="still" src="assets/qin/still.png" alt="Muse">
+        <video id="avatar" muted autoplay loop playsinline aria-hidden="true"></video>
+      </span>
+      <span id="unread" class="unread" hidden aria-label="Nova resposta"></span>
+    </button>
+    <button class="dot" id="menu-dot" aria-label="Expandir menu" aria-expanded="false" aria-controls="orbit" title="Clique no ponto para abrir o menu"></button>
+    <section class="caption">
+      <div class="eyebrow">MUSE COMPANION <span>· Local</span></div>
+      <div id="status" role="status" aria-live="polite">Entre no Muse primeiro</div>
+      <p id="detail">Use o botão abaixo para abrir a janela de login</p>
+      <button id="open">Abrir Muse <span>↗</span></button>
+    </section>
+  </main>
+  <nav id="orbit" class="orbit" aria-label="Menu do mascote" hidden>
+    <button class="bubble account-bubble" id="orbit-account" title="Entrar, trocar de conta ou sair" aria-label="Conta: entrar, trocar ou sair">
+      <i data-lucide="user-round"></i>
+      <span>Conta</span>
+    </button>
+    <button class="bubble slot-one" data-workspace="tasks" aria-label="Central de tarefas" title="Central de tarefas"><i data-lucide="list-checks"></i><span>Tarefas</span></button>
+    <button class="bubble slot-two" data-workspace="library" aria-label="Resultados recentes" title="Resultados recentes"><i data-lucide="folder-open"></i><span>Resultados</span></button>
+    <button class="bubble slot-three" data-workspace="settings" aria-label="Configurações" title="Configurações"><i data-lucide="settings-2"></i><span>Configurações</span></button>
+  </nav>
+  <script src="node_modules/lucide/dist/umd/lucide.min.js"></script>
+  <script src="pet.js"></script>
+</body>
+</html>

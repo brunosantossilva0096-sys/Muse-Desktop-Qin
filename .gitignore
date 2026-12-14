@@ -1,0 +1,30 @@
+# Dependências e resultados gerados
+node_modules/
+dist/
+.smoke/
+.test-output/
+coverage/
+*.log
+.wrangler/
+backups/
+
+# Configuração e dados privados locais
+.env
+.env.*
+!.env.example
+.dev.vars
+.secrets.json
+*.credentials.json
+.native-secrets*
+native/*.local.json
+native-session.enc
+native-session.disabled
+.native-session-*.tmp
+AccountLogin-*/
+ChromeLogin/
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store
+Thumbs.db

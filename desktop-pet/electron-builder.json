@@ -1,0 +1,66 @@
+{
+  "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
+  "appId": "com.bayuewind.muse-desktop-pet",
+  "productName": "Muse",
+  "executableName": "Muse",
+  "asar": true,
+  "asarUnpack": [
+    "assets/*.ico"
+  ],
+  "extraFiles": [
+    {
+      "from": "../LICENSE",
+      "to": "LICENSE-Muse.txt"
+    }
+  ],
+  "npmRebuild": false,
+  "electronDist": "node_modules/electron/dist",
+  "directories": {
+    "output": "dist",
+    "buildResources": "build"
+  },
+  "files": [
+    "*.cjs",
+    "*.js",
+    "*.html",
+    "*.css",
+    "package.json",
+    "assets/*.png",
+    "assets/*.ico",
+    "assets/qin/*",
+    "native/{account-pairing,accounts,activity-model,attachments,audio,auth,chat-input,conversations,gateway-client,noise-xx,outgoing,peer-renewal,replies,source,spaces,status,subscription,thread-chat,vault,wire,workspace}.cjs"
+  ],
+  "win": {
+    "icon": "assets/muse.ico",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "signExecutable": false,
+    "requestedExecutionLevel": "asInvoker"
+  },
+  "nsis": {
+    "include": "build/installer.nsh",
+    "installerIcon": "assets/muse.ico",
+    "uninstallerIcon": "assets/muse.ico",
+    "artifactName": "Muse-${version}-win-${arch}-setup.${ext}",
+    "oneClick": false,
+    "perMachine": false,
+    "selectPerMachineByDefault": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Muse",
+    "uninstallDisplayName": "Muse",
+    "deleteAppDataOnUninstall": false,
+    "installerLanguages": [
+      "pt_BR"
+    ],
+    "language": "1046",
+    "runAfterFinish": true
+  }
+}
